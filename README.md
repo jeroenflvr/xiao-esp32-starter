@@ -5,6 +5,26 @@ starter was created. It blinks the onboard user LED every half second:
 GPIO27 on the XIAO ESP32-C5 and GPIO15 on the XIAO ESP32-C6. Both LEDs are
 active-low. There is no Arduino runtime or network stack in the application.
 
+<!-- template:start -->
+## Create your project from this template
+
+This repository is a GitHub template. Click **Use this template** >
+**Create a new repository** on GitHub, or run
+`gh repo create my-project --template jeroenflvr/xiao-esp32-starter --clone`.
+Then, in the new repository:
+
+```text
+task init
+```
+
+`task init` renames the CMake project (and therefore the firmware binary) and
+the README title to the folder name, with characters other than letters,
+digits, `_` and `-` replaced by `_`. Pass a name explicitly with
+`task init NAME=my_project`. It also removes this section. It runs only once:
+it refuses to rename a project that is no longer called `xiao_starter`.
+Review and commit the changes, then continue with the prerequisites below.
+
+<!-- template:end -->
 ## Prerequisites
 
 Install [Task](https://taskfile.dev/installation/), Git and Python 3.10 or

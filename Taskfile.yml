@@ -13,6 +13,13 @@ tasks:
     cmds:
       - task --list
 
+  init:
+    desc: Rename a project created from this template (optional NAME, default is the folder name)
+    env:
+      NAME: '{{.NAME | default ""}}'
+    cmds:
+      - '{{.PYTHON}} scripts/init.py'
+
   setup:
     desc: Install the pinned ESP-IDF and its tools for both boards
     cmds:
