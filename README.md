@@ -13,10 +13,56 @@ are on PATH; use PowerShell or Command Prompt. On Linux and macOS the command
 is `python3`. ESP-IDF does not support spaces in the project or IDF paths.
 
 Install the host prerequisites for your system from Espressif's
-[setup guide](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c5/get-started/linux-macos-setup-legacy.html);
-Windows users can consult the [Windows guide](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c5/get-started/windows-setup.html).
+[setup guide](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c5/get-started/linux-macos-setup-legacy.html).
 For example, Debian/Ubuntu may require `python3-venv`, `libffi-dev`,
 `libssl-dev` and `libusb-1.0-0`; macOS requires Xcode Command Line Tools.
+Windows users should follow the next section instead.
+
+### Windows: install the ESP-IDF Installation Manager (EIM) with winget
+
+Espressif's [Windows guide](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c5/get-started/windows-setup.html)
+recommends the EIM command-line tool, which checks and installs the Windows
+host prerequisites (Git, Python, USB drivers). It is distributed through
+[winget](https://learn.microsoft.com/windows/package-manager/winget/), which
+ships with Windows 10 (1809 or newer) and Windows 11 as the "App Installer".
+
+1. Open a regular (non-administrator) 64-bit **PowerShell** window; EIM does
+   not support the x86 PowerShell. Install the CLI package:
+
+   ```powershell
+   winget install --id Espressif.EIM-CLI --exact
+   ```
+
+   Accept the source agreement if prompted. winget also installs Git
+   (`Git.Git`) when it is missing, because the package depends on it.
+   `Espressif.EIM` is the separate GUI package; this project only needs the CLI.
+
+2. **Close that window and open a new PowerShell window.** The package is
+   portable: winget places `eim.exe` under
+   `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Espressif.EIM-CLI_...` and adds
+   that folder to your user `PATH`, which only takes effect in newly opened
+   shells. Then verify:
+
+   ```powershell
+   eim --version
+   ```
+
+3. Install Python 3.10 or newer if `python --version` fails, for example
+   `winget install --id Python.Python.3.12 --exact`, and make sure the
+   installer added it to `PATH`. Again, open a new shell afterwards.
+
+4. Optionally install Espressif's USB serial drivers if Windows does not
+   create a COM port when the board is plugged in (driver installation needs
+   administrator approval):
+
+   ```powershell
+   eim install-drivers
+   ```
+
+Do **not** run `eim install`: `task setup` downloads the pinned ESP-IDF
+v6.1.1 into this project's `.tools/` directory itself, so a system-wide
+ESP-IDF from EIM is not used and is not required. Keep EIM current with
+`winget upgrade --id Espressif.EIM-CLI --exact`.
 
 ```text
 task setup
